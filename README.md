@@ -4,6 +4,6 @@
 
 - 제작: 유튜브 쇼츠 · 인스타 릴스용 9:16 세로형 30초 영상
 - 가격: 1편 70,000원 / 4편 200,000원
-- 문의: 카카오톡 오픈채팅 `BVlab` 검색, 당근마켓 게시글 채팅
+- 문의: 카카오톡 오픈채팅 `BVlab` — https://open.kakao.com/o/sYzFSt0i
 
 홈페이지: https://mmmhanam.github.io/bvlab/
