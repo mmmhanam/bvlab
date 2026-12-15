@@ -10,6 +10,7 @@
 <meta property="og:description" content="당근마켓 사장님을 위한 쇼츠·릴스 제작. 사진 10장이면 30초 세로 영상 한 편. 1편 70,000원부터.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://mmmhanam.github.io/bvlab/assets/sample-food-poster.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B2C26'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial,sans-serif' font-size='30' font-weight='700' fill='%23E6F5EF' text-anchor='middle'%3EBV%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -549,6 +550,127 @@ body{padding-bottom:0}
   .hero-visual{height:580px}
 }
 
+/* =========================================================
+   v3 : 업종 필터 · 제작 과정 흐름 · 품질 약속
+   ========================================================= */
+
+/* ---------- 업종 필터 ---------- */
+.chips{
+  display:flex;gap:8px;margin-top:22px;padding-bottom:2px;
+  overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
+  min-height:38px;padding:0 15px;border-radius:999px;
+  border:1px solid var(--line-2);background:rgba(255,255,255,.75);
+  font-size:13px;font-weight:600;color:var(--ink-2);letter-spacing:-0.02em;
+  transition:background .2s ease,border-color .2s ease,color .2s ease;
+}
+.chip:hover{border-color:var(--ink-2);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip[aria-pressed="true"]:hover{color:#fff}
+
+.work-card[hidden]{display:none !important}
+.work-card .wc-ind{
+  display:inline-block;margin-bottom:7px;
+  font-size:9.5px;font-weight:700;letter-spacing:.12em;
+  color:rgba(255,255,255,.92);background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.34);border-radius:5px;padding:3px 7px;line-height:1.2;
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+}
+.work-foot{margin-top:16px;display:grid;gap:9px}
+.work-foot .work-note{margin-top:0;line-height:1.6}
+.work-foot .work-note button{
+  font-size:inherit;font-weight:700;color:var(--accent-2);text-decoration:underline;
+  text-decoration-color:rgba(9,122,93,.35);text-underline-offset:2px;
+}
+.work-foot .work-note button:hover{color:var(--ink);text-decoration-color:var(--ink)}
+.work-disc{color:var(--muted);opacity:.95}
+.work-empty{
+  margin-top:22px;padding:26px 20px;text-align:center;
+  border:1px dashed var(--line-2);border-radius:var(--radius);
+  font-size:14px;color:var(--muted);background:rgba(255,255,255,.5);
+}
+.work-empty b{color:var(--ink);font-weight:600}
+
+/* ---------- 제작 과정(5단계 흐름) ---------- */
+.flow{margin-top:30px;display:grid;gap:0;position:relative;counter-reset:fl}
+.flow-step{
+  position:relative;padding:0 0 24px 46px;
+  border-left:1px solid var(--line-2);margin-left:15px;
+}
+.flow-step:last-child{border-left-color:transparent;padding-bottom:0}
+.flow-num{
+  position:absolute;left:-16px;top:0;width:31px;height:31px;border-radius:50%;
+  display:grid;place-items:center;background:var(--card);
+  border:1px solid var(--line-2);color:var(--ink-2);
+  font-size:11.5px;font-weight:700;letter-spacing:.01em;font-variant-numeric:tabular-nums;
+}
+.flow-step h3{
+  font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-0.03em;line-height:1.4;
+  padding-top:4px;
+}
+.flow-step p{margin-top:5px;font-size:14px;line-height:1.65;color:var(--body)}
+.flow-step p b{color:var(--ink);font-weight:600}
+.flow-step .fl-tag{
+  display:inline-block;margin-left:7px;vertical-align:2px;
+  font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--accent-2);
+  background:var(--accent-soft);border-radius:5px;padding:2px 6px;line-height:1.4;
+}
+.flow-note{
+  margin-top:22px;display:flex;gap:8px;align-items:flex-start;
+  font-size:13px;line-height:1.65;color:var(--muted);
+}
+.flow-note svg{flex:0 0 auto;margin-top:3px;color:var(--accent)}
+
+/* ---------- 품질 약속 ---------- */
+.promise-grid{margin-top:26px;display:grid;gap:12px}
+.promise{
+  display:grid;grid-template-columns:auto 1fr;gap:14px;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 18px;
+}
+.promise .pr-ico{
+  width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  background:var(--accent-soft);color:var(--accent-2);
+}
+.promise h3{font-size:15.5px;font-weight:700;color:var(--ink);letter-spacing:-0.03em;line-height:1.4}
+.promise p{margin-top:5px;font-size:13.5px;line-height:1.65;color:var(--body)}
+.promise p b{color:var(--ink);font-weight:600}
+.promise-lead{
+  margin-top:20px;padding:18px 18px;border-radius:14px;
+  background:linear-gradient(150deg,rgba(216,239,230,.9),rgba(255,255,255,.7));
+  border:1px solid rgba(9,122,93,.14);
+  font-size:13.5px;line-height:1.7;color:var(--ink-2);
+}
+.promise-lead b{color:var(--ink);font-weight:700}
+
+@media (min-width:620px){
+  .promise-grid{grid-template-columns:1fr 1fr;gap:14px}
+  .chips{margin-top:26px}
+}
+
+@media (min-width:960px){
+  .chips{margin-top:32px;gap:10px}
+  .work-foot{margin-top:18px}
+  .flow{
+    margin-top:34px;grid-template-columns:repeat(5,1fr);gap:18px;
+    border-left:0;
+  }
+  .flow-step{
+    padding:22px 0 0;margin-left:0;border-left:0;border-top:1px solid var(--line-2);
+  }
+  .flow-step:last-child{border-top-color:var(--line-2);padding-bottom:0}
+  .flow-num{
+    left:0;top:-16px;width:32px;height:32px;background:var(--card);
+  }
+  .flow-step h3{padding-top:2px;font-size:16.5px}
+  .promise-grid{grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+  .promise{padding:24px 22px}
+  .promise-lead{margin-top:26px}
+}
+
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
@@ -578,7 +700,8 @@ html{scroll-behavior:smooth}
       <a href="#service">서비스</a>
       <a href="#work">작업물</a>
       <a href="#price">가격</a>
-      <a href="#process">진행 과정</a>
+      <a href="#process">제작 과정</a>
+      <a href="#promise">품질 약속</a>
       <a href="#faq">FAQ</a>
     </nav>
     <button class="btn btn-dark btn-sm js-kakao" type="button">문의하기</button>
@@ -684,13 +807,20 @@ html{scroll-behavior:smooth}
 <section class="section" id="work" aria-labelledby="work-title">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="sec-label">Portfolio</span>
-      <h2 id="work-title">작업물</h2>
-      <p>사진만으로 만든 실제 제작본입니다. 첫 번째 샘플은 브런치 카페 사진으로 만든 15초 세로 영상입니다.</p>
+      <span class="sec-label">Samples</span>
+      <h2 id="work-title">업종별 샘플</h2>
+      <p>사진만으로 만든 실제 영상입니다. 업종 버튼을 누르시면 그 업종의 샘플이 바로 재생됩니다.</p>
     </div>
 
-    <div class="work-scroller reveal">
-      <article class="work-card c1 has-video">
+    <div class="chips reveal" role="group" aria-label="업종 선택">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">전체</button>
+      <button class="chip" type="button" data-filter="food" aria-pressed="false">카페·음식</button>
+      <button class="chip" type="button" data-filter="stay" aria-pressed="false">숙박·스테이</button>
+      <button class="chip" type="button" data-filter="product" aria-pressed="false">매장·제품</button>
+    </div>
+
+    <div class="work-scroller reveal" id="workGrid">
+      <article class="work-card has-video" data-industry="food">
         <video class="wc-video" src="assets/sample-food.mp4" poster="assets/sample-food-poster.jpg"
                autoplay muted loop playsinline preload="metadata" disablepictureinpicture
                aria-label="브런치·레스토랑 샘플 쇼츠 — 사진 10장으로 만든 15초 세로 영상"></video>
@@ -703,57 +833,72 @@ html{scroll-behavior:smooth}
           </button>
         </div>
         <div class="wc-bot">
+          <span class="wc-ind">카페 · 음식</span>
           <h3>브런치·레스토랑</h3>
-          <p>사진 10장 → 15초 세로 영상</p>
+          <p>음식 사진 → 15초 세로 영상</p>
           <p class="wc-spec">0:15 · 무음 · AI 모션</p>
         </div>
       </article>
 
-      <article class="work-card c2">
-        <div class="wc-top"><span class="wc-num">02</span><span class="wc-badge">COMING SOON</span></div>
-        <div class="wc-mid">
-          <div class="stack" aria-hidden="true">
-            <span class="ph a"></span><span class="ph b"></span><span class="ph c"></span>
-            <span class="play">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72L19 12z"/></svg>
-            </span>
-          </div>
-          <p class="stack-cap">사진 10장 → 30초</p>
+      <article class="work-card has-video" data-industry="stay">
+        <video class="wc-video" src="assets/sample-stay.mp4" poster="assets/sample-stay-poster.jpg"
+               autoplay muted loop playsinline preload="metadata" disablepictureinpicture
+               aria-label="숙박·스테이 샘플 릴스 — 객실과 뷰 사진으로 만든 20초 세로 영상"></video>
+        <span class="wc-veil" aria-hidden="true"></span>
+        <div class="wc-top">
+          <span class="wc-num">SAMPLE 02</span>
+          <button class="wc-toggle" type="button" aria-pressed="false" aria-label="샘플 영상 일시정지">
+            <svg class="i-pause" width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            <svg class="i-play" width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72L19 12z"/></svg>
+          </button>
         </div>
         <div class="wc-bot">
-          <h3>숙소 · 공간</h3>
-          <p>객실과 뷰 사진으로 예약을 만드는 영상</p>
-          <span class="wc-soon">샘플 영상 업데이트 예정</span>
+          <span class="wc-ind">숙박 · 스테이</span>
+          <h3>바다 보이는 객실</h3>
+          <p>객실·뷰 사진 → 20초 스테이 릴스</p>
+          <p class="wc-spec">0:20 · 무음 · 객실·뷰 10컷</p>
         </div>
       </article>
 
-      <article class="work-card c3">
-        <div class="wc-top"><span class="wc-num">03</span><span class="wc-badge">COMING SOON</span></div>
-        <div class="wc-mid">
-          <div class="stack" aria-hidden="true">
-            <span class="ph a"></span><span class="ph b"></span><span class="ph c"></span>
-            <span class="play">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72L19 12z"/></svg>
-            </span>
-          </div>
-          <p class="stack-cap">사진 10장 → 30초</p>
+      <article class="work-card has-video" data-industry="product">
+        <video class="wc-video" src="assets/sample-product.mp4" poster="assets/sample-product-poster.jpg"
+               autoplay muted loop playsinline preload="metadata" disablepictureinpicture
+               aria-label="매장·제품 샘플 릴스 — 제품 이미지로 만든 10초 세로 영상"></video>
+        <span class="wc-veil" aria-hidden="true"></span>
+        <div class="wc-top">
+          <span class="wc-num">SAMPLE 03</span>
+          <button class="wc-toggle" type="button" aria-pressed="false" aria-label="샘플 영상 일시정지">
+            <svg class="i-pause" width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            <svg class="i-play" width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72L19 12z"/></svg>
+          </button>
         </div>
         <div class="wc-bot">
-          <h3>제품 · 서비스</h3>
-          <p>제품의 디테일을 살리는 영상</p>
-          <span class="wc-soon">샘플 영상 업데이트 예정</span>
+          <span class="wc-ind">매장 · 제품</span>
+          <h3>공방·제품</h3>
+          <p>제품 사진 → 10초 제품 릴스</p>
+          <p class="wc-spec">0:10 · 무음 · AI 모션</p>
         </div>
       </article>
+    </div>
+
+    <div class="work-empty" id="workEmpty" hidden>
+      이 업종 샘플은 아직 준비 중입니다. <b>오픈채팅</b>으로 요청해 주시면 가장 먼저 만들어 보여 드리겠습니다.
     </div>
 
     <p class="work-hint">옆으로 넘겨 보세요
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
     </p>
 
-    <p class="work-note reveal">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-      샘플 영상은 순차적으로 업데이트됩니다.
-    </p>
+    <div class="work-foot reveal">
+      <p class="work-note">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        뷰티·헬스, 공방, 팝업·행사도 같은 방식으로 만듭니다. 내 업종 샘플이 필요하시면 <button class="js-kakao" type="button">오픈채팅</button>으로 말씀해 주세요.
+      </p>
+      <p class="work-note work-disc">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        SAMPLE 03은 제품 촬영 없이 AI로 만든 이미지 컷으로 구성한 예시입니다.
+      </p>
+    </div>
   </div>
 </section>
 
@@ -812,40 +957,96 @@ html{scroll-behavior:smooth}
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="sec-label">Process</span>
-      <h2 id="process-title">진행 과정</h2>
-      <p>문의부터 전달까지 네 단계입니다.</p>
+      <h2 id="process-title">제작 과정</h2>
+      <p>오픈채팅으로 편수를 정하시면, 사진을 받은 뒤 <b>다섯 단계</b>로 진행합니다.</p>
     </div>
 
-    <ol class="steps">
-      <li class="step reveal">
-        <span class="num" aria-hidden="true">01</span>
-        <div>
-          <h3>문의</h3>
-          <p>카카오 오픈채팅으로 <b>원하는 편수</b>를 알려주세요.</p>
-        </div>
+    <ol class="flow">
+      <li class="flow-step reveal">
+        <span class="flow-num" aria-hidden="true">01</span>
+        <h3>사진·레퍼런스 전달</h3>
+        <p>매장·숙소·제품 사진 <b>10장 이상</b>과 원하시는 참고 영상이나 <b>레퍼런스 링크(URL)</b>를 함께 보내주세요.</p>
       </li>
-      <li class="step reveal">
-        <span class="num" aria-hidden="true">02</span>
-        <div>
-          <h3>사진·참고 영상 전달</h3>
-          <p>매장·숙소·제품 사진 <b>10장 이상</b>을 보내주세요. 원하시는 참고 영상이나 레퍼런스 링크(URL)를 함께 주시면 그 느낌에 맞춰 더 완성도 높게 제작합니다.</p>
-        </div>
+      <li class="flow-step reveal">
+        <span class="flow-num" aria-hidden="true">02</span>
+        <h3>훅·컷 구성 기획</h3>
+        <p>첫 3초에 무엇을 보여줄지, 어떤 순서로 장면을 이을지 먼저 잡습니다. 사진만으로도 이야기가 이어지게 구성합니다.</p>
       </li>
-      <li class="step reveal">
-        <span class="num" aria-hidden="true">03</span>
-        <div>
-          <h3>제작</h3>
-          <p>사진을 30초 내외, <b>9:16 세로형</b> 영상으로 편집합니다.</p>
-        </div>
+      <li class="flow-step reveal">
+        <span class="flow-num" aria-hidden="true">03</span>
+        <h3>AI 모션·컷 편집</h3>
+        <p>정지 사진에 느린 움직임을 넣고, <b>9:16 세로 화면</b>에 맞춰 컷을 붙입니다.</p>
       </li>
-      <li class="step reveal">
-        <span class="num" aria-hidden="true">04</span>
-        <div>
-          <h3>전달</h3>
-          <p>완성된 영상을 받아 유튜브 쇼츠·인스타 릴스에 바로 올리시면 됩니다.</p>
-        </div>
+      <li class="flow-step reveal">
+        <span class="flow-num" aria-hidden="true">04</span>
+        <h3>자막·음향·검수</h3>
+        <p>읽히는 자막과 음향을 앉고, 화면·자막·비율을 한 번 더 확인합니다.</p>
+      </li>
+      <li class="flow-step reveal">
+        <span class="flow-num" aria-hidden="true">05</span>
+        <h3>최종본 전달</h3>
+        <p>완성된 영상을 받아 유튜브 쇼츠·인스타 릴스에 바로 올리시면 됩니다.</p>
       </li>
     </ol>
+
+    <p class="flow-note reveal">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+      기획 단계에서 어떤 장면으로 갈지 먼저 말씀드립니다. 그때 방향을 잡으면 수정이 줄어듭니다.
+    </p>
+  </div>
+</section>
+
+<!-- ================= QUALITY PROMISE ================= -->
+<section class="section" id="promise" aria-labelledby="promise-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-label">Our Promise</span>
+      <h2 id="promise-title">처음 맡기셔도 괜찮습니다<br>이 네 가지는 지킵니다</h2>
+      <p>사진을 맡기실 때 가장 많이 하시는 걱정입니다. 하나씩 이렇게 해결합니다.</p>
+    </div>
+
+    <ul class="promise-grid">
+      <li class="promise reveal">
+        <span class="pr-ico" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.6"/></svg>
+        </span>
+        <div>
+          <h3>원본은 그대로 살립니다</h3>
+          <p>가게 로고·음식·제품의 원형은 AI로 다시 그리지 않습니다. 보내주신 <b>실제 사진을 원본 그대로</b> 씩어 장면을 만듭니다.</p>
+        </div>
+      </li>
+      <li class="promise reveal">
+        <span class="pr-ico" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        </span>
+        <div>
+          <h3>원하는 컷만 콕 집어 수정</h3>
+          <p>“이 장면이 조금…” 하시는 컷만 말씀해 주세요. <b>그 컷만 다시</b> 만들어 드립니다.</p>
+        </div>
+      </li>
+      <li class="promise reveal">
+        <span class="pr-ico" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.4"/><path d="M10.5 18.5h3"/></svg>
+        </span>
+        <div>
+          <h3>받은 그대로 업로드</h3>
+          <p>릴스·쇼츠·클립 규격인 <b>9:16 세로형</b>으로 내보내, 따로 손대지 않고 바로 올리실 수 있습니다.</p>
+        </div>
+      </li>
+      <li class="promise reveal">
+        <span class="pr-ico" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.5 11.5 14 15.5 9.5"/><path d="M12 3l7 3v5.5c0 4.3-2.9 7.9-7 9.5-4.1-1.6-7-5.2-7-9.5V6Z"/></svg>
+        </span>
+        <div>
+          <h3>납품 전 화면·자막·비율 검수</h3>
+          <p>보내기 전에 화면·자막·비율을 항목별로 확인합니다. 그대로 올렸을 때 어긋나는 곳이 없도록 마지막에 한 번 더 봅니다.</p>
+        </div>
+      </li>
+    </ul>
+
+    <p class="promise-lead reveal">
+      촬영 일정도, 스튜디오도 필요 없습니다. <b>이미 갖고 계신 사진</b>과 원하시는 방향 한 줄이면 시작할 수 있습니다.
+    </p>
   </div>
 </section>
 
@@ -879,8 +1080,12 @@ html{scroll-behavior:smooth}
         <div class="a">4편은 <b>200,000원</b>으로 편당 50,000원입니다. 1편(70,000원)으로 맡기실 때보다 편당 20,000원 저렴합니다.</div>
       </details>
       <details>
-        <summary>샘플 영상은 언제 볼 수 있나요?<span class="pm" aria-hidden="true"></span></summary>
-        <div class="a">지금 바로 보실 수 있습니다. 이 페이지의 <b>작업물</b> 첫 번째 카드와 첫 화면(PC)에서 실제 제작본이 재생됩니다. 나머지 업종 샘플은 순차적으로 올라갑니다.</div>
+        <summary>수정은 어떻게 하나요?<span class="pm" aria-hidden="true"></span></summary>
+        <div class="a">마음에 안 드는 장면만 콕 집어 말씀해 주세요. <b>그 컷만</b> 다시 만들어 드립니다. 기획 단계에서 장면 구성을 먼저 확인하시면 수정을 줄일 수 있습니다.</div>
+      </details>
+      <details>
+        <summary>샘플 영상은 볼 수 있나요?<span class="pm" aria-hidden="true"></span></summary>
+        <div class="a">네, <b>업종별 샘플</b>에서 바로 재생됩니다. 카페·음식, 숙박·스테이, 매장·제품 세 가지를 업종 버튼으로 골라 보실 수 있고, PC 첫 화면에서는 카페 샘플이 돌아갑니다. 다른 업종 샘플은 계속 추가하고 있습니다.</div>
       </details>
       <details>
         <summary>문의는 어떻게 하나요?<span class="pm" aria-hidden="true"></span></summary>
@@ -1126,58 +1331,100 @@ const SEARCH_TERM = "BVlab";     // 오픈채팅 검색어
     }
   }
 
-  var workVideo = $(".work-card .wc-video");
-  if (workVideo) {
-    var workCard = workVideo.closest(".work-card");
-    var workToggle = $(".wc-toggle", workCard);
+  /* ---------- 샘플 영상 (업종별 카드, 화면에 들어온 것만 재생) ---------- */
+  function initCardVideo(card) {
+    var video = $(".wc-video", card);
+    if (!video) return null;
+    var toggle = $(".wc-toggle", card);
     var userPaused = false;
-    var syncToggle = function (paused) {
-      if (!workToggle) return;
-      workCard.classList.toggle("paused", paused);
-      workToggle.setAttribute("aria-pressed", paused ? "true" : "false");
-      workToggle.setAttribute("aria-label", paused ? "샘플 영상 재생" : "샘플 영상 일시정지");
-    };
-    var playWork = function () {
-      workVideo.muted = true;
-      var p = workVideo.play();
-      if (p && p.catch) p.catch(function () {});
-    };
-    workVideo.muted = true;
-    if (reduceMotion) {
-      workVideo.removeAttribute("autoplay");
-      workVideo.pause();
-      syncToggle(true);
+
+    function sync(paused) {
+      if (!toggle) return;
+      card.classList.toggle("paused", paused);
+      toggle.setAttribute("aria-pressed", paused ? "true" : "false");
+      toggle.setAttribute("aria-label", paused ? "샘플 영상 재생" : "샘플 영상 일시정지");
     }
-    workVideo.addEventListener("play", function () {
-      if (!userPaused) syncToggle(false);
-    });
-    workVideo.addEventListener("pause", function () { syncToggle(true); });
-    if (workToggle) {
-      workToggle.addEventListener("click", function () {
-        if (workVideo.paused) {
+
+    video.muted = true;
+    if (reduceMotion) {
+      video.removeAttribute("autoplay");
+      video.pause();
+      sync(true);
+    }
+
+    var ctl = {
+      play: function () {
+        if (card.hidden || userPaused || reduceMotion) return;
+        video.muted = true;
+        var p = video.play();
+        if (p && p.catch) p.catch(function () {});
+      },
+      pause: function () { if (!video.paused) video.pause(); }
+    };
+
+    video.addEventListener("play", function () { sync(false); });
+    video.addEventListener("pause", function () { sync(true); });
+
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        if (video.paused) {
           userPaused = false;
-          playWork();
-          syncToggle(false);
+          ctl.play();
         } else {
           userPaused = true;
-          workVideo.pause();
-          syncToggle(true);
+          video.pause();
         }
       });
     }
-    if ("IntersectionObserver" in window && !reduceMotion) {
-      var vio = new IntersectionObserver(function (entries) {
+
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
-          if (en.isIntersecting) {
-            if (!userPaused) playWork();
-          } else if (!workVideo.paused) {
-            workVideo.pause();
-          }
+          if (en.isIntersecting) ctl.play();
+          else ctl.pause();
         });
-      }, { threshold: 0.25 });
-      vio.observe(workVideo);
+      }, { threshold: 0.5 });
+      io.observe(video);
     }
+
+    return ctl;
   }
+
+  var sampleCards = $$(".work-card.has-video");
+  sampleCards.forEach(function (card) { card.blvCtl = initCardVideo(card); });
+
+  /* ---------- 업종 필터 ---------- */
+  var workGrid = $("#workGrid");
+  var workEmpty = $("#workEmpty");
+  var chips = $$(".chip");
+
+  function applyFilter(key) {
+    if (!workGrid) return;
+    var shown = 0;
+    $$(".work-card", workGrid).forEach(function (card) {
+      var on = (key === "all" || card.getAttribute("data-industry") === key);
+      card.hidden = !on;
+      if (on) {
+        shown++;
+      } else if (card.blvCtl) {
+        card.blvCtl.pause();
+      }
+    });
+    if (workEmpty) workEmpty.hidden = shown > 0;
+    if (shown > 0) workGrid.scrollLeft = 0;
+    chips.forEach(function (c) {
+      c.setAttribute("aria-pressed", c.getAttribute("data-filter") === key ? "true" : "false");
+    });
+    $$(".work-card", workGrid).forEach(function (card) {
+      if (!card.hidden && card.blvCtl) card.blvCtl.play();
+    });
+  }
+
+  chips.forEach(function (c) {
+    c.addEventListener("click", function () {
+      applyFilter(c.getAttribute("data-filter") || "all");
+    });
+  });
 
   /* ---------- keep only one FAQ open ---------- */
   var faq = $(".faq");
